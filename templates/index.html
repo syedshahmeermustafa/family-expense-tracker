@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Expense Tracker</title>
+</head>
+<body>
+  <h1>Family Expense Tracker</h1>
+
+  <form method="post">
+    <label for="title">Item</label>
+    <input id="title" name="title" type="text" required />
+
+    <label for="amount">Amount</label>
+    <input id="amount" name="amount" type="number" step="0.01" required />
+
+    <label for="category">Category</label>
+    <input id="category" name="category" type="text" />
+
+    <button type="submit">Add Entry</button>
+  </form>
+
+  <h2>Recorded Entries</h2>
+  <ul>
+    {% for item in expenses|default([]) %}
+      <li>
+        {{ item.title if item.title is defined else item[1] }}
+        - {{ item.amount if item.amount is defined else item[2] }}
+      </li>
+    {% else %}
+      <li>No entries yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
